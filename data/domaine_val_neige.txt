@@ -1,0 +1,32 @@
+# Jeu de donnees principal - Domaine fictif Val Neige
+[DOMAINE]
+Val Neige
+
+[POINTS]
+1;Front de Neige;1600;DEPART_REMONTEE;true
+2;Plateau Debutant;1750;INTERSECTION;true
+3;Col des Sapins;2050;INTERSECTION;true
+4;Chalet Panoramique;2150;RESTAURANT;true
+5;Sommet Blanc;2450;ARRIVEE_REMONTEE;true
+6;Combe Nord;1850;INTERSECTION;true
+7;Refuge du Lac;1700;SALLE_HORS_SAC;true
+8;Glacier Haut;2700;ARRIVEE_REMONTEE;true
+
+[REMONTEES]
+101;Tapis Ecole;1;2;4;0.4;true;TAPIS
+102;Telesiege Sapins;1;3;8;1.5;true;TELESIEGE
+103;Teleski Combe;6;4;6;1.1;true;TELESKI
+104;Telecabine Sommet;3;5;10;2.0;true;TELECABINE
+105;Telepherique Glacier;5;8;7;1.2;true;TELEPHERIQUE
+
+[PISTES]
+201;Piste des Lutins;2;1;5;0.6;true;VERTE;LUDIQUE
+202;Bleue des Sapins;3;1;10;2.2;true;BLEUE;ALPINE
+203;Rouge Directe;3;1;6;1.8;true;ROUGE;ALPINE
+204;Liaison Chalet;5;4;7;1.6;true;BLEUE;ALPINE
+205;Mur Noir;5;6;8;2.1;false;NOIRE;ALPINE
+206;Snowpark Combe;4;6;9;1.7;true;ROUGE;SNOWPARK
+207;Boarder du Lac;6;7;6;1.2;true;BLEUE;BOARDERCROSS
+208;Retour Village;7;1;5;0.9;true;VERTE;ALPINE
+209;Descente Glacier;8;5;9;1.9;true;NOIRE;ALPINE
+210;Descente Panoramique;4;3;5;0.8;true;VERTE;ALPINE
