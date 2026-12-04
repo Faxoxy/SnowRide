@@ -1,16 +1,15 @@
 package modele;
 
 public abstract class Liaison {
-    private final int id;
-    private String nom;
-    private final Point origine;
-    private final Point destination;
-    private int duree;
-    private double distance;
-    private boolean estOuverte;
+    protected int id;
+    protected String nom;
+    protected Point origine;
+    protected Point destination;
+    protected int duree;
+    protected double distance;
+    protected boolean estOuverte;
 
-    protected Liaison(int id, String nom, Point origine, Point destination,
-                      int duree, double distance, boolean estOuverte) {
+    public Liaison(int id, String nom, Point origine, Point destination, int duree, double distance, boolean estOuverte) {
         this.id = id;
         this.nom = nom;
         this.origine = origine;
@@ -20,47 +19,45 @@ public abstract class Liaison {
         this.estOuverte = estOuverte;
     }
 
-    public int getId(){
-
-    }
-    public String getNom(){
-
-    }
-    public Point getOrigine(){
-
-    }
-    public Point getDestination(){
-
-    }
-    public int getDuree(){
-
-    }
-    public double getDistance(){
-
-    }
-    public boolean estPraticable(){
-
-    }
-    public boolean estOuverte(){
-
+    public void ouvrir() {
+        this.estOuverte = true;
     }
 
-    public void ouvrir(){
-
-    }
-    public void fermer(){
-
-    }
-    public void modifierNom(String nom) {
-
-    }
-    public void modifierDuree(int duree){
-
-    }
-    public void modifierDistance(double distance){
-
+    public void fermer() {
+        this.estOuverte = false;
     }
 
+    public boolean estPraticable() {
+        return estOuverte && origine.estOuvert() && destination.estOuvert();
+    }
 
     public abstract boolean estPiste();
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public Point getOrigine() {
+        return origine;
+    }
+
+    public Point getDestination() {
+        return destination;
+    }
+
+    public int getDuree() {
+        return duree;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public boolean estOuverte() {
+        return estOuverte;
+    }
 }

@@ -10,22 +10,25 @@ public class Piste extends Liaison {
         this.typePiste = typePiste;
     }
 
-    public String getNiveau() {
-
-    }
-    public String getTypePiste(){
-
-    }
-    public void modifierNiveau(String niveau){
-
-    }
-    public void modifierTypePiste(String typePiste){
-
-    }
-
     public int calculerDenivele() {
-
+        return origine.getAltitude() - destination.getAltitude();
     }
-    @Override public boolean estPiste(){
+
+    @Override
+    public boolean estPiste() {
+        return true;
+    }
+
+    public String getNiveau() {
+        return niveau;
+    }
+
+    public String getTypePiste() {
+        return typePiste;
+    }
+
+    @Override
+    public String toString() {
+        return "[Piste " + id + "] " + nom + " (" + niveau + ", " + typePiste + ") : " + origine.getId() + " -> " + destination.getId() + " | " + duree + " min, " + distance + " km, " + (estOuverte ? "OUVERTE" : "FERMEE");
     }
 }

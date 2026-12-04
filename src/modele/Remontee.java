@@ -8,13 +8,17 @@ public class Remontee extends Liaison {
         this.typeRemontee = typeRemontee;
     }
 
-    public String getTypeRemontee(){
-
+    @Override
+    public boolean estPiste() {
+        return false;
     }
-    public void modifierTypeRemontee(String typeRemontee){
 
+    public String getTypeRemontee() {
+        return typeRemontee;
     }
-    @Override public boolean estPiste(){
 
+    @Override
+    public String toString() {
+        return "[Remontee " + id + "] " + nom + " (" + typeRemontee + ") : " + origine.getId() + " -> " + destination.getId() + " | " + duree + " min, " + distance + " km, " + (estOuverte ? "OUVERTE" : "FERMEE");
     }
 }

@@ -1,17 +1,16 @@
 package modele;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Point {
-    private final int id;
+    private int id;
     private String nom;
     private int altitude;
     private String type;
     private boolean estOuvert;
-    private final List<Liaison> liaisonsSortantes = new ArrayList<>();
-    private final List<Liaison> liaisonsEntrantes = new ArrayList<>();
+    private List<Liaison> liaisonsSortantes;
+    private List<Liaison> liaisonsEntrantes;
 
     public Point(int id, String nom, int altitude, String type, boolean estOuvert) {
         this.id = id;
@@ -19,57 +18,62 @@ public class Point {
         this.altitude = altitude;
         this.type = type;
         this.estOuvert = estOuvert;
+        this.liaisonsSortantes = new ArrayList<>();
+        this.liaisonsEntrantes = new ArrayList<>();
     }
 
-    public int getId(){
-
-    }
-    public String getNom(){
-
-    }
-    public int getAltitude(){
-
-    }
-    public String getType(){
-
-    }
-    public boolean estOuvert(){
-
-    }
-    public List<Liaison> getLiaisonsSortantes(){
-
+    public void ajouterLiaisonSortante(Liaison liaison) {
+        this.liaisonsSortantes.add(liaison);
     }
 
-    public List<Liaison> getLiaisonsEntrantes(){
-
+    public void ajouterLiaisonEntrante(Liaison liaison) {
+        this.liaisonsEntrantes.add(liaison);
     }
 
-    public void ajouterLiaisonSortante(Liaison liaison){
-
-    }
-    public void ajouterLiaisonEntrante(Liaison liaison){
-
-    }
-    public void retirerLiaisonSortante(Liaison liaison) {
-
-    }
-    public void retirerLiaisonEntrante(Liaison liaison){
-
+    public void ouvrir() {
+        this.estOuvert = true;
     }
 
-    public void ouvrir(){
-
-    }
     public void fermer() {
-
+        this.estOuvert = false;
     }
-    public void modifierNom(String nom){
 
+    public int getId() {
+        return id;
     }
-    public void modifierAltitude(int altitude){
 
+    public String getNom() {
+        return nom;
     }
-    public void modifierType(String type){
 
+    public int getAltitude() {
+        return altitude;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public boolean estOuvert() {
+        return estOuvert;
+    }
+
+    public List<Liaison> getLiaisonsSortantes() {
+        return liaisonsSortantes;
+    }
+
+    public List<Liaison> getLiaisonsEntrantes() {
+        return liaisonsEntrantes;
+    }
+
+    @Override
+    public String toString() {
+        String etat;
+        if (estOuvert) {
+            etat = "OUVERT";
+        } else {
+            etat = "FERME";
+        }
+        return "[" + id + "] " + nom + " (" + altitude + "m, " + type + ", " + etat + ")";
     }
 }

@@ -5,42 +5,69 @@ import java.util.Map;
 
 public class DomaineSkiable {
     private String nom;
-    private final Map<Integer, Point> points = new LinkedHashMap<>();
-    private final Map<Integer, Liaison> liaisons = new LinkedHashMap<>();
+    private Map<Integer, Point> points;
+    private Map<Integer, Liaison> liaisons;
 
     public DomaineSkiable(String nom) {
         this.nom = nom;
+        this.points = new LinkedHashMap<>();
+        this.liaisons = new LinkedHashMap<>();
     }
+
+    public void ajouterPoint(Point point) {
+        points.put(point.getId(), point);
+    }
+
+    public void ajouterLiaison(Liaison liaison) {
+        liaisons.put(liaison.getId(), liaison);
+        liaison.getOrigine().ajouterLiaisonSortante(liaison);
+        liaison.getDestination().ajouterLiaisonEntrante(liaison);
+    }
+
+    public void modifierEtatPoint(int idPoint, boolean estOuvert) {
+        Point point = points.get(idPoint);
+        if (point != null) {
+            if (estOuvert) {
+                point.ouvrir();
+            } else {
+                point.fermer();
+            }
+        }
+    }
+
+    public void modifierEtatLiaison(int idLiaison, boolean estOuverte) {
+        Liaison liaison = liaisons.get(idLiaison);
+        if (liaison != null) {
+            if (estOuverte) {
+                liaison.ouvrir();
+            } else {
+                liaison.fermer();
+            }
+        }
+    }
+
     public String getNom() {
         return nom;
     }
 
     public Map<Integer, Point> getPoints() {
+        return points;
     }
 
     public Map<Integer, Liaison> getLiaisons() {
-        }
+        return liaisons;
+    }
 
     public Point getPoint(int id) {
-
+        return points.get(id);
     }
+
     public Liaison getLiaison(int id) {
-
-    }
-    public void modifierNom(String nom){
-
+        return liaisons.get(id);
     }
 
-    public void ajouterPoint(Point point){
-
-    }
-
-    public void ajouterLiaison(Liaison liaison){
-
-    }
-    public void modifierEtatLiaison(int idLiaison, boolean estOuverte){
-
-    }
-    public void modifierEtatPoint(int idPoint, boolean estOuvert){
+    @Override
+    public String toString() {
+        return "Domaine " + nom + " (" + points.size() + " points, " + liaisons.size() + " liaisons)";
     }
 }
