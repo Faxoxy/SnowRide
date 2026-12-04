@@ -4,27 +4,74 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CritereRecherche {
-    private List<String> niveauxAutorises = new ArrayList<>();
-    private List<String> typesRemonteesAeviter = new ArrayList<>();
+    private List<String> niveauxAutorises;
+    private List<String> typesRemonteesEvites;
+    private String modeOptimisation;
     private int dureeMax;
     private double distanceMax;
+    private boolean parcoursEnBoucle;
 
-    public List<String> getNiveauxAutorises(){
-        return List.copyOf(niveauxAutorises);
+    public CritereRecherche() {
+        this.niveauxAutorises = new ArrayList<>();
+        this.typesRemonteesEvites = new ArrayList<>();
+        this.modeOptimisation = "DUREE";
+        this.dureeMax = 0; //si 0 pas de lim
+        this.distanceMax = 0.0; //idem 
+        this.parcoursEnBoucle = false;
     }
 
+    public boolean estCompatible(Liaison liaison) {
+        if (!liaison.estPraticable()) {//liaison ferme/point pour pas passer
+            return false;
+        }
 
-    public void setNiveauxAutorises(List<String> valeurs){
-        niveauxAutorises = new ArrayList<>(valeurs);
+        if (liaison.estPiste()) {
+            Piste piste = (Piste) liaison;
+            //si liste niveaux autorises pas vide, niveau de la piste doit etre dedans
+            if (!niveauxAutorises.isEmpty() && !niveauxAutorises.contains(piste.getNiveau())) {
+                return false;
+            }
+        } else {
+            Remontee remontee = (Remontee) liaison;
+            //si type de remonte est dans liste de remonte a eviter on ignore
+            if (typesRemonteesEvites.contains(remontee.getTypeRemontee())) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
-    public List<String> getTypesRemonteesAeviter(){
+    public void ajouterNiveauAutorise(String niveau) {
+        this.niveauxAutorises.add(niveau);
+    }
 
-        return List.copyOf(typesRemonteesAeviter); }
+    public void ajouterTypeRemonteeEvite(String type) {
+        this.typesRemonteesEvites.add(type);
+    }
 
-    public void setTypesRemonteesAeviter(List<String> valeurs){
-    typesRemonteesAeviter = new ArrayList<>(valeurs);
+    public List<String> getNiveauxAutorises() {
+        return niveauxAutorises;
+    }
 
+    public void setNiveauxAutorises(List<String> niveauxAutorises) {
+        this.niveauxAutorises = niveauxAutorises;
+    }
+
+    public List<String> getTypesRemonteesEvites() {
+        return typesRemonteesEvites;
+    }
+
+    public void setTypesRemonteesEvites(List<String> typesRemonteesEvites) {
+        this.typesRemonteesEvites = typesRemonteesEvites;
+    }
+
+    public String getModeOptimisation() {
+        return modeOptimisation;
+    }
+
+    public void setModeOptimisation(String modeOptimisation) {
+        this.modeOptimisation = modeOptimisation;
     }
 
     public int getDureeMax() {
@@ -34,6 +81,7 @@ public class CritereRecherche {
     public void setDureeMax(int dureeMax) {
         this.dureeMax = dureeMax;
     }
+
     public double getDistanceMax() {
         return distanceMax;
     }
@@ -42,7 +90,11 @@ public class CritereRecherche {
         this.distanceMax = distanceMax;
     }
 
-    public boolean estCompatible(Liaison liaison){
+    public boolean isParcoursEnBoucle() {
+        return parcoursEnBoucle;
+    }
 
+    public void setParcoursEnBoucle(boolean parcoursEnBoucle) {
+        this.parcoursEnBoucle = parcoursEnBoucle;
     }
 }
