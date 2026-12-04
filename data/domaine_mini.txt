@@ -1,0 +1,18 @@
+# Jeu de donnees minimaliste - Tests multi-domaines et point isole
+[DOMAINE]
+Mini Station
+
+[POINTS]
+1;Depart Village;1400;DEPART_REMONTEE;true
+2;Intermediaire;1650;INTERSECTION;true
+3;Sommet Mini;1900;ARRIVEE_REMONTEE;true
+4;Cabane Isolee;1800;SALLE_HORS_SAC;true
+
+[REMONTEES]
+101;Tapis Mini;1;2;4;0.5;true;TAPIS
+102;Telesiege Mini;2;3;6;1.0;true;TELESIEGE
+
+[PISTES]
+201;Verte Debutant;2;1;5;0.7;true;VERTE;ALPINE
+202;Bleue Intermediaire;3;2;7;1.3;true;BLEUE;ALPINE
+203;Rouge Directe Mini;3;1;8;1.8;true;ROUGE;ALPINE

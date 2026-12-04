@@ -1,0 +1,13 @@
+# Jeu de donnees invalide - Verification de DonneesInvalidesException
+[DOMAINE]
+Domaine Erreur
+
+[POINTS]
+1;Depart;1500;DEPART_REMONTEE;true
+2;Col Incomplet;1800;INTERSECTION
+
+[REMONTEES]
+101;Remontee Negative;1;2;-5;1.0;true;TELESIEGE
+
+[PISTES]
+201;Piste Fantome;2;99;6;1.2;true;BLEUE;ALPINE
